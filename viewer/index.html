@@ -1,0 +1,13 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Onda · 관절 모형</title>
+<style>.mirror canvas,.mirror img{transform:scaleX(-1)}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 40%,#fff,#d9edf3);font:14px system-ui;color:#134158}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}footer{display:flex;align-items:center;justify-content:center;gap:5px;height:48px}button{font:inherit;color:inherit;border:none;border-radius:24px;background:#fffd;min-width:43px;height:42px;cursor:pointer;padding:0 12px}button:active{background:#acdedb}img{width:100%;height:calc(100vh - 48px);object-fit:contain}small{position:absolute;top:10px;left:10px;background:#fffd;border-radius:12px;padding:3px 8px}</style>
+<script type="importmap">{"imports":{"three":"./three.module.js","three/addons/":"./"}}</script>
+<body><img id="still" alt="관절 모형"><small id="label">3D</small>
+<footer><button id="rotate" aria-label="왼쪽으로 회전">↶</button><button id="reset">기본 시점</button><button id="other" aria-label="오른쪽으로 회전">↷</button><button id="motion">시작 자세</button></footer>
+<script>
+const key='blrewpscdnt'.includes(location.search.slice(1))&&location.search.length===2?location.search[1]:'b'
+const still=document.getElementById('still')
+function flip(on){document.documentElement.classList.toggle("mirror",on&&key!=="t")}
+flip(location.hash==="#mirror");addEventListener("message",e=>{if(e.origin===location.origin&&e.source===parent)flip(e.data?.mirror)})
+still.src=key+'.webp'
+import('./renderer.js').catch(e=>{console.error(e);document.querySelector('footer').textContent='정면 또는 측면 참고 그림';document.querySelector('small').textContent='3D 렌더링'})
+</script>
