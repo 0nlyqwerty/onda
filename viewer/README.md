@@ -15,3 +15,5 @@ tfcc.html?id=0 through id=9 loads the compiled wrist.js from tfcc.js. Rebuild wi
 - 6/8: wall stabilization with a ball and wall push-up, Table 1. The hand target is fixed while shoulders move, with elbow locations solved from segment lengths.
 - 7/9: PNF D2 diagonal with a free weight and resistance band, Table 1 and Fig. 4.
 - demo/ contains two-frame illustrations rendered from the same scenes as a fallback for unsupported browsers.
+
+Hand surface source: WebXR Input Profiles generic-hand/left.glb from @webxr-input-profiles/assets 1.0.17 (MIT, see WEBXR-LICENSE). hand.js adapts the original skin to each grip, reflects the supporting hand, and attaches it to the mannequin wrist. These are illustrative finger poses, not measured contact forces. The TFCC preview supports drag, alternate views, scrubbing, expansion and a reduced-motion preference.

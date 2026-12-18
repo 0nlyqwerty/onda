@@ -9,6 +9,41 @@ iframe{display:block;border:0;width:100%;height:clamp(280px,43vh,440px);border-r
 .play section:first-child{padding:10px}
 @media(max-width:730px){.play iframe{height:clamp(235px,32vh,360px)}.play h2{margin:0}.clock{font-size:48px}.controls{margin:8px 0}}
 .play iframe.demo{height:clamp(280px,43vh,465px)}@media(max-width:730px){.play iframe.demo{height:clamp(255px,33vh,335px)}.play section:first-child:has(.demo){padding:4px}.play .demo{margin:0}.play small{font-size:12px}}
+
+#model .demo{height:clamp(380px,56dvh,610px);margin:17px 0 9px}
+#model:has(.demo)+small{font-size:13px;color:#324c60}
+#model:has(.demo)~p:not(.notice){line-height:1.8}
+.demo{background:#1b374f;box-shadow:inset 0 1px #fff5,0 10px 30px #142d4b20}
+html:has(.focus-view){overflow:hidden}
+section:has(.focus-view){backdrop-filter:none;transform:none}
+#model.focus-view{position:fixed;inset:0;z-index:50;background:#152e43;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#model.focus-view .demo{margin:0;height:100%;width:100%;border-radius:0}
+.tfcard{display:grid;grid-template-columns:100px 1fr;gap:12px;align-items:center;padding:12px;min-height:132px}
+.tfcard .thumb{width:100%;aspect-ratio:1;overflow:hidden;border-radius:18px;display:block;background:#ebf5fa}
+.thumb img{width:200%;height:100%;object-fit:contain;object-position:100% 50%;transform:translateX(-50%);mix-blend-mode:multiply}
+.tfcard h3{line-height:1.35;font-size:18px;margin:8px 0 4px}
+.tfcard small{display:block;line-height:1.5;font-size:13px}
+.tfcard .row{margin:0}
+.tfcard .chip{font-size:12px;padding:4px 9px}
+.tfcard i{font-size:17px}
+@media(max-width:730px){
+ #model .demo{height:clamp(354px,49dvh,478px)}
+ .thin section:has(.demo){padding:13px}
+ .play iframe.demo{height:clamp(278px,36dvh,380px)}
+ .play .controls{padding-bottom:env(safe-area-inset-bottom)}
+ .tfcard{grid-template-columns:96px 1fr}
+ .tfcard .thumb{aspect-ratio:1}
+}
+@media(max-width:359px){.tfcard{grid-template-columns:74px 1fr;padding:11px;gap:10px}}
+@media(max-width:730px){
+ main:has(#model .demo) nav{display:none}
+ main:has(#model .demo){margin-bottom:24px}
+ .tfcard{padding:10px 13px;min-height:112px}
+}
+.thumb img{object-fit:cover}
+.tfcard .thumb{aspect-ratio:1.36}
+#model .demo:focus-visible{outline:3px solid #137b88}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
 </style>
 <main id="app"></main>
 <script>
@@ -56,7 +91,7 @@ const wrist=[
 [4,'벽 밀기','벽 푸시업 · 체중 부하','양손을 어깨너비로 벽에 대고 몸을 곧게 유지해요. 팔꿈치를 굽혀 몸을 벽 가까이 이동한 뒤 밀어 돌아옵니다. 바닥 동작으로 넘어가지 마세요.'],
 [4,'밴드 대각선 당기기','PNF · 밴드 저항','의자에 앉아 오른발 쪽에 배운 방법대로 밴드를 고정해요. 왼손으로 오른쪽 골반 앞에서 왼쪽 위까지 당긴 뒤 밴드가 튀지 않게 천천히 내려요.']]
 const evidence=['표 1 · 그림 2 경로를 맨손에 적용','그림 1a · 회내 저항','그림 1b · 손등 저항','그림 2 · 시작과 끝 자세','표 1 · ECU 동적 운동 예시','그림 3 · 막대 자세','표 1 · 공 지지 예시','표 1과 그림 4 · 중량 도구 적용 예시','표 1 · 벽 푸시업 예시','그림 4 · 밴드 시작과 끝 자세']
-const hint=()=>[1,2].includes(id)?'주황색은 왼손의 힘, 파란색은 오른손의 저항입니다. 손목은 고정하세요.':'끌어서 회전 · 시범 속도와 각도는 운동 목표가 아닙니다.'
+const hint=()=>[1,2].includes(id)?'주황색은 왼손의 힘, 파란색은 오른손의 저항입니다. 손목은 고정하세요.':'모형을 끌어 돌리거나 재생 막대를 움직여 자세를 살펴보세요.'
 const videos=[
 [['02:02','전완 안쪽과 바깥쪽 마사지','약 30초라는 요약. 연구의 필수 시작 단계로 확인되지 않음.'],['02:39','손목 여섯 방향 움직임','회전과 아래 방향에 주의한다는 설명. 연구의 초기 대각선 운동과 범위가 다름.'],['03:02','버티기와 중량 운동','움직임 없이 버티는 등척성과 근육이 늘어나며 버티는 원심성은 서로 다른 운동. 영상의 실제 방식 미확인.'],['04:27','주먹 지지 · 벽 밀기 · 푸시업','5~10초씩 10~20회라는 요약. 연구에서는 벽과 바닥 푸시업을 마지막 단계에 배치하며 바닥에서는 손잡이를 사용.'],['05:17','수건 쥐기 · 손가락 · 공','5초 쥐기와 공 던지기가 같은 단계에 적합한지 확인되지 않음.']],
 [['01:04','수건 비틀어 짜기','20회 후 자가 재검사라는 요약. 비틀림 저항과 자가 검사를 단계 판단에 사용하지 않음.'],['02:22','수건 감아 손목 굽히기','20회라는 요약. 강한 당김에 대한 허용 근거 미확인.'],['03:14','수건 감아 손목 펴기','20회라는 요약. 찌릿함이 생기면 중단하고 의료진에게 확인.'],['04:12','수건 위 손바닥 지지','손의 아치를 유지한 네발기기 하중 이동. 연구의 벽 공 지지와 다른 부하.'],['06:26','좌우 체중 이동','지지 상태에서 옆으로 이동. 초기 운동으로 채택할 근거 없음.']]]
@@ -80,9 +115,12 @@ let n=280-Math.round((Date.parse(year)-Date.parse(date(Date.now())))/86400000)
 return (n>=0&&n<=280?'임신 '+Math.floor(n/7)+'주 '+n%7+'일 · ':'')+'예정일 '+year}
 function duration(i){let n=[...preg[i][2]].reduce((a,k)=>a+10+(moves[k][2]||moves[k][3]),0);return '약 '+(n>=60?Math.floor(n/60)+'분 ':'')+(n%60?n%60+'초':'')}
 function days(n,start){return Array.from({length:n},(_,i)=>{let d=new Date(start);d.setDate(d.getDate()+i);let a=logs.filter(x=>x.tf===tf&&date(x.start)===date(d)),ok=a.some(x=>x.ok);return '<div>'+('일월화수목금토'[d.getDay()])+'<b class="'+(ok?'done ':'')+(date(d)===date(Date.now())?'today':'')+'">'+(ok?'✓':a.length?'◐':d.getDate())+'</b></div>'}).join('')}
+function tfcard(i,a){
+ return '<button class="tile glass tfcard" onclick="detail('+i+')"><span class="thumb"><img loading="lazy" alt="" src="viewer/demo/'+i+'.webp?v=2"></span><span><span class="row"><span class="chip">'+a[0]+'단계</span><i aria-hidden="true">↗</i></span><h3>'+a[1]+'</h3><small>'+a[2]+'</small></span></button>'
+}
 function home(){
 let opts=tf?['전체','1단계','2단계','3단계','4단계']:['전체','의자','벽','매트'],d=new Date();d.setDate(d.getDate()-6)
-shell('<div class="row"><div class="wrap">'+profile()+'</div></div><section class="hero">'+art+'<b class="tag">'+(tf?'왼손 · 치료사 지도 운동':due())+'</b><h1>'+(tf?'배운 동작을<br>내 속도에 맞춰':'오늘은 가볍게<br>옆구리부터 풀어요')+'</h1><p>'+(tf?'허용받은 단계와 운동량을 확인하세요. 영상 요약은 자료실에 있어요.':'튼튼한 의자 하나로 양쪽 옆구리를 천천히 늘려요. · 약 40초')+'</p>'+btn(tf?'영상 대조 보기 ↗':'루틴 살펴보기　→',tf?'library()':'detail(0)','go')+'</section><div class="row"><h2>'+(tf?'단계별 재활':'스트레칭 루틴')+'</h2><small>10개 · '+(logs.some(x=>x.tf===tf&&x.ok&&date(x.start)===date(Date.now()))?'오늘 완료 ✓':'오늘 완료 기록 없음')+'</small></div><div class="filters wrap">'+opts.map((x,i)=>btn(x,'filter=\''+(i?x:'')+'\';homeList()',(filter||'전체')===x?'on':'')).join('')+'</div><div class="grid">'+(tf?wrist:preg).map((a,i)=>filter&&!(tf?a[0]+'단계'===filter:a[3].includes(filter))?'':'<button class="tile glass" onclick="detail('+i+')"><div class="row"><span class="chip">'+(tf?a[0]+'단계':a[3])+'</span><small>'+(tf?'지도 후 진행':duration(i))+'</small></div><h3>'+(tf?a[1]:a[0])+'</h3><div class="row"><small>'+(tf?a[2]:a[1])+'</small><i>↗</i></div></button>').join('')+'</div><section><b>최근 7일</b><div class="week">'+days(7,d)+'</div>'+btn('기록 보기','historyView()')+'</section>')}
+shell('<div class="row"><div class="wrap">'+profile()+'</div></div><section class="hero">'+art+'<b class="tag">'+(tf?'왼손 · 치료사 지도 운동':due())+'</b><h1>'+(tf?'배운 동작을<br>내 속도에 맞춰':'오늘은 가볍게<br>옆구리부터 풀어요')+'</h1><p>'+(tf?'허용받은 단계와 운동량을 확인하세요. 영상 요약은 자료실에 있어요.':'튼튼한 의자 하나로 양쪽 옆구리를 천천히 늘려요. · 약 40초')+'</p>'+btn(tf?'첫 동작 미리보기　→':'루틴 살펴보기　→','detail(0)','go')+'</section><div class="row"><h2>'+(tf?'단계별 재활':'스트레칭 루틴')+'</h2><small>10개 · '+(logs.some(x=>x.tf===tf&&x.ok&&date(x.start)===date(Date.now()))?'오늘 완료 ✓':'오늘 완료 기록 없음')+'</small></div><div class="filters wrap">'+opts.map((x,i)=>btn(x,'filter=\''+(i?x:'')+'\';homeList()',(filter||'전체')===x?'on':'')).join('')+'</div><div class="grid">'+(tf?wrist:preg).map((a,i)=>filter&&!(tf?a[0]+'단계'===filter:a[3].includes(filter))?'':tf?tfcard(i,a):'<button class="tile glass" onclick="detail('+i+')"><div class="row"><span class="chip">'+(tf?a[0]+'단계':a[3])+'</span><small>'+(tf?'지도 후 진행':duration(i))+'</small></div><h3>'+(tf?a[1]:a[0])+'</h3><div class="row"><small>'+(tf?a[2]:a[1])+'</small><i>↗</i></div></button>').join('')+'</div><section><b>최근 7일</b><div class="week">'+days(7,d)+'</div>'+btn('기록 보기','historyView()')+'</section>')}
 function homeList(){let y=scrollY;home();scrollTo(0,y)}
 function historyView(){let m=month.getMonth(),y=month.getFullYear(),first=new Date(y,m,1),list=logs.filter(x=>x.tf===tf&&date(x.start).slice(0,7)===date(first).slice(0,7))
 shell('<div class="wrap">'+profile().replaceAll('choose(false)','tf=false;historyView()').replaceAll('choose(true)','tf=true;historyView()')+'</div><section><div class="row">'+btn('‹','change(-1)')+'<h2>'+y+'년 '+(m+1)+'월</h2>'+btn('›','change(1)')+'</div><div class="week" style="display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;gap:8px">'+Array(first.getDay()).fill('<div></div>').join('')+days(new Date(y,m+1,0).getDate(),first)+'</div><small>✓ 완료　◐ 중단　숫자 · 기록 없음</small></section><section><h2>출석 '+new Set(list.filter(x=>x.ok).map(x=>date(x.start))).size+'일</h2>'+list.map(x=>'<div class="log"><b>'+x.title+' · '+(x.ok?'완료':'중단')+'</b><br>'+date(x.start)+' '+time(x.start)+' → '+(date(x.start)!==date(x.end)?date(x.end):'')+' '+time(x.end)+'<br><small>준비 포함 진행 '+clock(x.seconds)+' · '+x.sets+'세트 완료</small></div>').join('')+'<p>기록은 이 기기와 브라우저에만 저장됩니다.</p></section>',1)}
@@ -92,14 +130,14 @@ function dueValue(){return /^\d{4}-\d{2}-\d{2}$/.test(year)?year:''}
 function setYear(){let v=$('year');if(!v.reportValidity())return;year=v.value;save('dueDate',year);settings()}
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(logs)],{type:'application/json'}));a.download='onda.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 const study='싱가포르 종합병원 작업치료팀의 WSRP 연구는 10명이 마친 소규모 연구입니다. 치료사가 자세와 단계 진행을 확인했고 동반 골절·다른 손목 인대 손상은 제외했습니다. 불안정성으로 고정한 경우에는 전일 고정 기간이 끝난 뒤 시작했습니다. 수술 후 지침으로 일반화할 수 없습니다.'
-function library(){shell('<div class="thin"><h1>자료실</h1><details><summary>3D 관절 모델과 라이선스</summary><a href="https://github.com/boytchev/mannequin.js">Mannequin.js · Pavel Boytchev</a> 및 Three.js 기반. <a href="https://github.com/0nlyqwerty/onda/tree/main/viewer">뷰어 소스와 라이선스</a><p>관절을 이해하기 위한 참고 모형입니다. 운동별 자세는 앱에서 구성했으며 의료 전문가의 검수를 받지 않았습니다.</p></details><section><h2>영상과 연구 대조</h2><p>두 영상은 원본과 제작자 자격을 확인하지 못했습니다. 아래 시간은 사용자 요약 기준이며 안내된 횟수를 자동 재생에 쓰지 않습니다.</p>'+video(0)+video(1)+'</section><section><h2>왼손 TFCC</h2>'+study+sources([4,5,6])+'</section><section><h2>임신 중 운동</h2>일반 운동 자료를 한국어로 요약했습니다. 여러 동작을 묶은 순서와 예상 소요 시간은 앱 편집값이며 전체 코스의 효과와 개인 적합성은 검증되지 않았습니다.'+sources([0,1,2,3])+'</section></div>',2)}
+function library(){shell('<div class="thin"><h1>자료실</h1><details><summary>3D 관절 모델과 라이선스</summary><a href="https://github.com/boytchev/mannequin.js">Mannequin.js · Pavel Boytchev</a>, Three.js 및 <a href="https://github.com/immersive-web/webxr-input-profiles/tree/main/packages/assets">WebXR 손 모델</a> 기반. <a href="https://github.com/0nlyqwerty/onda/tree/main/viewer">뷰어 소스와 라이선스</a><p>관절을 이해하기 위한 참고 모형입니다. 운동별 자세는 앱에서 구성했으며 의료 전문가의 검수를 받지 않았습니다.</p></details><section><h2>영상과 연구 대조</h2><p>두 영상은 원본과 제작자 자격을 확인하지 못했습니다. 아래 시간은 사용자 요약 기준이며 안내된 횟수를 자동 재생에 쓰지 않습니다.</p>'+video(0)+video(1)+'</section><section><h2>왼손 TFCC</h2>'+study+sources([4,5,6])+'</section><section><h2>임신 중 운동</h2>일반 운동 자료를 한국어로 요약했습니다. 여러 동작을 묶은 순서와 예상 소요 시간은 앱 편집값이며 전체 코스의 효과와 개인 적합성은 검증되지 않았습니다.'+sources([0,1,2,3])+'</section></div>',2)}
 
 const title=()=>tf?wrist[id][1]:preg[id][0]
 const warnP='질 출혈, 액체 유출, 규칙적이고 아픈 수축, 어지럼, 두통, 근력 약화, 운동 전 숨참, 흉통이나 종아리 통증·부종이 있으면 운동을 멈추고 산과에 연락하세요. 심한 흉통·호흡곤란은 119에 연락하세요. 통증이 있거나 자세가 불편하면 중단하세요.'
 const warnT='단계를 스스로 판단하지 마세요. 통증 증가, 저림, 딸깍거림과 불안정감이 생기면 중단하고 의료진에게 확인하세요. 고정 중이거나 수술 후라면 이 프로그램을 사용하지 마세요.'
 function detail(i){
 id=i;let a=tf?wrist[i]:preg[i]
-shell('<div class="thin">'+btn('‹ 루틴 목록','home()')+'<section><b class="tag">'+(tf?'왼손 · '+a[0]+'단계 · WSRP':a[3]+' · '+duration(i))+'</b><h1>'+title()+'</h1><p>'+(tf?a[2]:a[1])+'</p>'+gallery(a)+(tf?'<p>'+a[3]+'</p><p class=notice>치료사와 배운 범위에서만 따라 하세요. 3D는 연구 내용을 바탕으로 만든 예시입니다. 실제 환자의 움직임을 측정한 자료가 아니며 전문가의 동작 검수를 받지 않았습니다.</p><details><summary>동작 근거 · '+evidence[id]+'</summary>'+study+sources([4])+'</details>'+'<h3>치료사가 정해 준 이번 운동량</h3><p>초 단위는 한 번의 유지 시간 또는 활동 시간입니다. 횟수 운동은 직접 마치고 다음 세트로 넘어갑니다.</p><label><input id="amount" type="number" required min="1" max="180" inputmode="numeric"><select id="unit">'+([1,2,5].includes(i)?'<option>초</option>':'<option>회</option>')+'</select></label><label><input id="sets" type="number" required min="1" max="5"> 세트 · 이번에 허용된 횟수 이내</label>':'<p>준비 10초씩 포함 · 호흡과 횟수는 내 속도로 진행합니다. 앱에서 묶은 구성으로 코스 전체의 임상 효과는 검증되지 않았습니다.</p>'+[...a[2]].map((k,j)=>'<details><summary>'+(j+1)+'　'+moves[k][0]+' · '+(moves[k][2]?moves[k][2]+'초':k==='b'?'5호흡':k==='n'?'10회':'직접 완료')+'</summary>'+moves[k][1]+'</details>').join('')+sources([i===7?1:0])+'<label>전체 세트 <select id="sets"><option>1</option><option>2</option><option>3</option></select></label><small>반복은 의료진에게 허용받은 경우에만 선택하세요. 각 세트 후 직접 재개합니다.</small>')+'<div class="notice">'+(tf?warnT:warnP)+'</div><label><input type="checkbox" id="check">'+(tf?'치료사에게 이 단계와 동작을 직접 교육받고 입력한 운동량을 허용받았습니다.':'운동 제한이나 경고 증상이 없고 선택한 동작과 세트가 허용된 범위입니다.')+'</label>'+btn('준비하고 시작　▶','begin()','go')+'</section></div>')}
+shell('<div class="thin">'+btn('‹ 루틴 목록','home()')+'<section><b class="tag">'+(tf?'왼손 · '+a[0]+'단계 · WSRP':a[3]+' · '+duration(i))+'</b><h1>'+title()+'</h1><p>'+(tf?a[2]:a[1])+'</p>'+gallery(a)+(tf?'<p>'+a[3]+'</p><p class=notice>치료사와 배운 범위에서만 따라 하세요. 시범의 각도와 속도는 설명용입니다. 연구 그림과 설명을 바탕으로 구성했으며 실제 환자의 동작 측정이나 전문가 검수를 거치지 않았습니다.</p><details><summary>동작 근거 · '+evidence[id]+'</summary>'+study+sources([4])+'</details>'+'<h3>치료사가 정해 준 이번 운동량</h3><p>초 단위는 한 번의 유지 시간 또는 활동 시간입니다. 횟수 운동은 직접 마치고 다음 세트로 넘어갑니다.</p><label><input id="amount" type="number" required min="1" max="180" inputmode="numeric"><select id="unit">'+([1,2,5].includes(i)?'<option>초</option>':'<option>회</option>')+'</select></label><label><input id="sets" type="number" required min="1" max="5"> 세트 · 이번에 허용된 횟수 이내</label>':'<p>준비 10초씩 포함 · 호흡과 횟수는 내 속도로 진행합니다. 앱에서 묶은 구성으로 코스 전체의 임상 효과는 검증되지 않았습니다.</p>'+[...a[2]].map((k,j)=>'<details><summary>'+(j+1)+'　'+moves[k][0]+' · '+(moves[k][2]?moves[k][2]+'초':k==='b'?'5호흡':k==='n'?'10회':'직접 완료')+'</summary>'+moves[k][1]+'</details>').join('')+sources([i===7?1:0])+'<label>전체 세트 <select id="sets"><option>1</option><option>2</option><option>3</option></select></label><small>반복은 의료진에게 허용받은 경우에만 선택하세요. 각 세트 후 직접 재개합니다.</small>')+'<div class="notice">'+(tf?warnT:warnP)+'</div><label><input type="checkbox" id="check">'+(tf?'치료사에게 이 단계와 동작을 직접 교육받고 입력한 운동량을 허용받았습니다.':'운동 제한이나 경고 증상이 없고 선택한 동작과 세트가 허용된 범위입니다.')+'</label>'+btn('준비하고 시작　▶','begin()','go')+'</section></div>')}
 let audio
 function tone(){
  if(!audio)return
@@ -126,7 +164,7 @@ async function wake(){try{lock=await navigator.wakeLock.request('screen');if(!ru
 function phase(prep){
 let r=run;r.prep=prep;r.ms=0;r.last=performance.now()
 let [n,d,s,k]=r.steps[r.i];r.limit=prep?10:s
-app.innerHTML='<header>'+btn('중단','stopRun()','danger')+'<b>'+r.set+' / '+r.sets+' 세트 · '+(r.i+1)+' / '+r.steps.length+' 동작</b>'+(tf?'왼손':btn('거울 '+(mirror?'켬':'끔'),'reflect(this)'))+'</header><progress max="'+r.sets*r.steps.length+'" value="'+((r.set-1)*r.steps.length+r.i)+'"></progress><div class="play"><section><div id="pose">'+figure(k)+'</div><small>'+(tf?hint():'방향은 내 몸 기준 · 자세 참고용')+'</small></section><section><b class="tag">'+(prep?'준비 · 아직 동작하지 마세요':s?(tf&&id===5?'흔들림 조절':'자세 유지'):'내 속도로 · 경과 시간')+'</b><h2>'+n+'</h2><div class="clock" id="clock"></div><div>'+(prep?'시작 신호 후 진행하세요. ':'')+d+'</div></section></div><div class="wrap controls"><button class="go" id="pause" onclick="toggle()">Ⅱ　일시정지</button>'+(s&&!prep?'':btn(prep?'지금 시작':s?'자세 풀고 중단':'동작 완료 ✓',prep?'if(!run.paused)phase(false)':s?'stopRun()':'advance()'))+'</div><center id="next">'+(r.steps[r.i+1]?'다음 · '+r.steps[r.i+1][0]:'마지막 동작')+'</center>'
+app.innerHTML='<header>'+btn('중단','stopRun()','danger')+'<b>'+r.set+' / '+r.sets+' 세트 · '+(r.i+1)+' / '+r.steps.length+' 동작</b>'+(tf?'왼손':btn('거울 '+(mirror?'켬':'끔'),'reflect(this)'))+'</header><progress max="'+r.sets*r.steps.length+'" value="'+((r.set-1)*r.steps.length+r.i)+'"></progress><div class="play"><section><div id="pose">'+figure(k)+'</div><small>'+(tf?([1,2].includes(id)?'주황 · 왼손의 힘　파랑 · 오른손의 저항':'예시 동작 · 배운 속도와 범위를 지키세요'):'방향은 내 몸 기준 · 자세 참고용')+'</small></section><section><b class="tag">'+(prep?'준비 · 아직 동작하지 마세요':s?(tf&&id===5?'흔들림 조절':'자세 유지'):'내 속도로 · 경과 시간')+'</b><h2>'+n+'</h2><div class="clock" id="clock"></div><div>'+(prep?'시작 신호 후 진행하세요. ':'')+d+'</div></section></div><div class="wrap controls"><button class="go" id="pause" onclick="toggle()">Ⅱ　일시정지</button>'+(s&&!prep?'':btn(prep?'지금 시작':s?'자세 풀고 중단':'동작 완료 ✓',prep?'if(!run.paused)phase(false)':s?'stopRun()':'advance()'))+'</div><center id="next">'+(r.steps[r.i+1]?'다음 · '+r.steps[r.i+1][0]:'마지막 동작')+'</center>'
 tick();window.scrollTo(0,0)}
 function tick(){
 let r=run;if(!r)return
@@ -144,15 +182,26 @@ function stopRun(){if(!run.paused)toggle();if(confirm('운동을 중단하고 �
 function finish(ok){let r=run;logs.unshift({tf,title:title(),start:r.start,end:Date.now(),ok,seconds:Math.round(r.elapsed/1000),sets:r.set-(ok?0:1)});save('log',logs);run=null;lock?.release();historyView()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&run&&!run.paused)toggle()})
 window.addEventListener('beforeunload',e=>{if(run){e.preventDefault();e.returnValue=''}})
+let playbackSpeed=1
 function syncDemo(){
  const frame=document.querySelector('#pose iframe')
  if(tf&&run&&frame)frame.contentWindow.postMessage({paused:run.paused},location.origin)
 }
 addEventListener('message',e=>{
+ if(e.origin===location.origin&&e.source===document.querySelector('iframe.demo')?.contentWindow&&[1,.5].includes(e.data?.pace))playbackSpeed=e.data.pace
  if(e.origin===location.origin&&e.data?.tfReady&&e.source===document.querySelector('#pose iframe')?.contentWindow)syncDemo()
 })
+addEventListener('message',e=>{
+ const frame=document.querySelector('#model iframe.demo')
+ if(!frame||e.source!==frame.contentWindow||e.origin!==location.origin||typeof e.data?.large!=='boolean')return
+ $('model').classList.toggle('focus-view',e.data.large)
+ document.querySelector('nav').inert=e.data.large
+})
+addEventListener('keydown',e=>{
+ if(e.key==='Escape')document.querySelector('.focus-view iframe')?.contentWindow.postMessage({closeViewer:true},location.origin)
+})
 function figure(k){
- if(k==='t')return '<iframe class="demo" title="왼손 3D 시범 · '+title()+'" src="./viewer/tfcc.html?id='+id+(run&&!run.prep?'&amp;hold=1':'')+'"></iframe>'
+ if(k==='t')return '<iframe class="demo" title="왼손 3D 시범 · '+title()+'" src="./viewer/tfcc.html?v=2&amp;id='+id+'&amp;speed='+playbackSpeed+(run?'&amp;player=1':'')+(run&&!run.prep?'&amp;hold=1':'')+'"></iframe>'
  return '<iframe title="3D 관절 모형" src="./viewer/?'+k+(k!=='t'&&mirror?'#mirror':'')+'"></iframe>'
 }
 function preview(k){
@@ -162,5 +211,6 @@ function gallery(a){
  let keys=tf?['t']:[...a[2]]
  return '<div id="model">'+figure(keys[0])+'</div><small>'+(tf?hint():'방향은 내 몸 기준입니다. 자세는 참고용이며 통증 없이 편안한 범위만 움직이세요.')+'</small><div class="wrap">'+(keys.length>1?keys.map(k=>btn(moves[k][0],"preview('"+k+"')")).join(''):'')+'</div>'
 }
+if(location.hash==='#tfcc')tf=true
 home()
 </script></html>

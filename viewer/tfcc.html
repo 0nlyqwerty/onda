@@ -1,26 +1,50 @@
 <!doctype html><html lang="ko"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>왼손 · TFCC 동작 시범</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 40%,white,#d6e9f4);font:14px system-ui;color:#15334a;overflow:hidden}
-canvas{touch-action:none;cursor:grab}canvas:active{cursor:grabbing}main,canvas,img{display:block;width:100%;height:calc(100vh - 82px)}img{object-fit:contain}
-aside{position:absolute;top:7px;left:8px;font-size:12px;background:#ffffffdf;padding:4px 9px;border-radius:30px;font-weight:650}
-#cue{text-align:center;font-size:clamp(12px,3.8vw,15px);font-weight:650;line-height:31px;height:31px}
-footer{display:flex;align-items:center;justify-content:center;gap:5px;padding:3px}button{min-width:44px;height:41px;background:#fff;border:0;font:inherit;font-weight:600;color:inherit;border-radius:25px;cursor:pointer;padding:0 12px}
-#play{background:#11495a;color:white}button:disabled{opacity:.5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 45% 30%,#315673,#172f47 73%,#10283d);font:14px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-.03em;overflow:hidden;color:#fff;--accent:#8bf5de}
+body:before{content:'';position:fixed;inset:0;background:radial-gradient(#d8faff22 .7px,transparent 1px) 0 0 / 16px 16px;pointer-events:none}
+canvas{touch-action:none;cursor:grab;filter:drop-shadow(1px 8px 8px #03122144)}canvas:active{cursor:grabbing}main,canvas,img{display:block;width:100%;height:calc(100dvh - 102px)}img{object-fit:contain}
+aside{position:absolute;top:9px;left:10px;font-size:12px;background:#0d203de0;padding:6px 10px;border-radius:30px;font-weight:600;pointer-events:none}#part{color:var(--accent)}
+#cue{text-align:center;font-size:clamp(13px,3.9vw,17px);font-weight:650;line-height:27px;height:27px}
+footer{display:flex;align-items:center;justify-content:center;gap:5px;height:46px;padding:0 6px}button{min-width:44px;height:42px;background:#ffffff14;border:1px solid #ffffff29;font:inherit;font-weight:600;letter-spacing:-.03em;color:inherit;border-radius:25px;cursor:pointer;padding:0 13px;touch-action:manipulation}button:hover{background:#ffffff30}button:active{transform:scale(.96)}
+#play{background:var(--accent);color:#123949}button:disabled{opacity:.55}
+#expand{position:absolute;top:5px;right:6px;color:white;background:#10273fbb;font-size:21px;padding:0;display:grid;place-items:center}button[hidden],input[hidden]{display:none!important}
+#seek{height:24px;width:min(88%,500px);display:block;margin:0 auto;cursor:pointer;accent-color:var(--accent);touch-action:none}
+body.still main,body.still canvas,body.still img{height:calc(100dvh - 80px)}
+@media(max-width:370px){footer button{font-size:12px;padding:0 7px}footer{gap:4px}}
+@media(max-height:350px){main,canvas,img{height:calc(100dvh - 87px)}#seek{height:18px}footer{height:41px}footer button{height:38px}#cue{height:24px;font-size:13px}}
 </style>
 <main><img id="image" alt="왼손 운동 시범 준비 중"></main>
-<aside>왼손 · <span id="part">시범</span></aside><div id="cue">준비 중</div>
-<footer><button id="play">정지</button><button id="speed">1×</button><button id="reset">시점 복원</button><button id="zoom">확대</button></footer>
+<aside>왼손　<span id="part">시범</span></aside>
+<button id="expand" aria-label="크게 보기" title="크게 보기"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9V3H9M15 3H21V9M3 15V21H9M15 21H21V15"/></svg></button>
+<div id="cue">모형을 준비하고 있어요</div>
+<input type="range" min="0" max="1000" value="0" id="seek" aria-label="시범에서 원하는 순간 보기">
+<footer><button id="play">정지</button><button id="speed" aria-label="재생 속도">1×</button><button id="angle">다른 각도</button><button id="zoom">확대</button><button id="reset">원위치</button></footer>
 <script>
 const config=new URLSearchParams(location.search)
 const ex=Number(config.get('id'))
 const el=id=>document.getElementById(id)
 el('image').src='demo/'+ex+'.webp'
+const icon=el('expand').innerHTML
+let large=false
+function expand(on){
+ large=on
+ el('expand').innerHTML=on?'×':icon
+ el('expand').setAttribute('aria-label',on?'작게 보기':'크게 보기')
+ el('expand').title=el('expand').getAttribute('aria-label')
+ parent.postMessage({large:on},location.origin)
+}
+if(window===parent||config.has('player'))el('expand').hidden=true
+el('expand').onclick=()=>expand(!large)
+addEventListener('keydown',e=>{if(e.key==='Escape')expand(false)})
+addEventListener('message',e=>{if(e.source===parent&&e.origin===location.origin&&e.data?.closeViewer)expand(false)})
 function fallback(){
- el('image').src='demo/'+ex+'.webp'
+ el('image').style.display='block'
+ el('image').hidden=false
  el('image').alt='왼손 동작 순서'
  document.querySelector('main').replaceChildren(el('image'))
  el('cue').textContent='동작 순서 · 왼쪽부터'
  document.querySelector('footer').textContent='3D 미지원 · 아래 동작 설명을 확인하세요'
+ el('seek').hidden=true
 }
-import('./wrist.js').catch(e=>{console.error(e);fallback()})
+import('./wrist.js?v=2').catch(e=>{console.error(e);fallback()})
 </script>
