@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Onda · 오늘의 루틴</title>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><title>Onda · 오늘의 루틴</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#142f49;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;letter-spacing:-.035em;word-break:keep-all}body:before{content:"";position:fixed;inset:0;background:radial-gradient(at 85% 9%,#ffe3c9,transparent 41%),radial-gradient(at 0 50%,#b7e3ea,transparent 60%),linear-gradient(140deg,#c1dcff,#eeeffb 65%,#e0d7fa);z-index:-1}main{width:min(1080px,93%);margin:24px auto 100px}header,nav,.row,.wrap{display:flex;align-items:center;gap:10px}header,.row{justify-content:space-between}header{margin-bottom:25px}.wrap{flex-wrap:wrap}.logo{font:700 30px Georgia;letter-spacing:-1.8px}.logo span{font:italic 36px Georgia;color:#007b7d}button,a,input,select{font:inherit;color:inherit;letter-spacing:inherit}button,input,select{min-height:46px;border:none;background:#ffffffa8;border-radius:30px;padding:10px 18px;cursor:pointer;font-weight:600}button:disabled{opacity:.45;cursor:default}button:active{transform:scale(.97)}button:hover:not(:disabled){box-shadow:0 4px 18px #2c57721c}a{color:#075e95;text-underline-offset:4px}nav,section,.glass,details{background:#ffffff82;box-shadow:inset 0 1px 2px white,0 9px 30px #284b7d0c;border:1px solid #ffffffc4;backdrop-filter:blur(24px) saturate(138%);border-radius:30px;padding:24px}nav{padding:4px;gap:2px;z-index:2}nav button{background:none;font-size:15px}nav .on{background:white;box-shadow:0 3px 9px #2341}button.on,.go{background:#143f56;color:white}.go{padding:14px 25px}.danger{background:#a02b3c;color:white}h1,h2,h3,p{margin:8px 0}h1{font-size:clamp(29px,4vw,44px);line-height:1.22;letter-spacing:-.065em}h2{letter-spacing:-.05em}small,.meta{font-size:14px;color:#405c70}b.tag{font-size:13px;color:#106567;letter-spacing:.04em}.hero{position:relative;overflow:hidden;padding:clamp(24px,4vw,45px);isolation:isolate;margin:20px 0;background:linear-gradient(120deg,#f0fcff,#ffdebd)}.hero svg{position:absolute;right:0;bottom:0;width:100%;height:100%;z-index:-1}.hero p{max-width:55%;margin:14px 0 21px}.hero h1{max-width:63%}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(295px,100%),1fr));gap:14px;margin:14px 0}.tile{border-radius:24px;padding:19px;text-align:left;display:flex;flex-direction:column;align-items:stretch;gap:6px;font-weight:400}.tile h3{font-size:20px;margin:2px 0}.tile .row:last-child{margin-top:auto}.tile i{font:22px sans-serif}.chip{padding:5px 11px;background:#d5efeb;border-radius:15px;color:#12635e;font-size:13px}.filters{margin:12px 0}.filters button{font-size:14px;min-height:42px}.week{display:flex;justify-content:space-around;text-align:center;margin:18px 0}.week b{display:block;margin-top:6px;border-radius:50%;width:34px;line-height:34px;background:#fff9}.week .done{background:#147a78;color:white}.today{outline:2px solid #287483}section,details{margin:14px 0}details{border-radius:20px;padding:16px 20px}summary{cursor:pointer;font-weight:bold}.notice{background:#fff4df;color:#6f4619;border-radius:18px;padding:16px;margin:15px 0;font-size:15px}.thin{max-width:780px;margin:auto}label{display:flex;align-items:center;gap:10px;margin:16px 0}input[type=checkbox]{width:23px;flex:none;accent-color:teal}input[type=number]{width:98px}.play{display:grid;grid-template-columns:1fr 1fr;gap:20px}.play section{text-align:center;margin:0;display:flex;flex-direction:column;justify-content:center}.clock{font:bold clamp(58px,8vw,96px)/1.25 ui-rounded,system-ui;letter-spacing:-.055em;font-variant-numeric:tabular-nums}.play svg{width:100%;max-height:42vh}.flip svg{transform:scaleX(-1)}.controls{justify-content:center;margin:16px 0}.controls button{min-height:54px}.log{padding:14px 0;border-bottom:1px solid #1451}progress{width:100%;height:12px;accent-color:#0a787a}hr{border:0;border-top:1px solid #2342;margin:18px 0}
 @media(max-width:730px){nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;background:#ffffffde}nav button{padding:10px 14px}main{margin-top:12px}header{margin-bottom:12px}.hero h1,.hero p{max-width:85%}.hero svg{height:67%}.hero p{background:#fff8;border-radius:12px;padding:5px;font-size:14px}.play{grid-template-columns:1fr;gap:8px}.play svg{max-height:24vh}.play section,section{padding:16px}.controls button{padding:10px 14px}.wrap{gap:6px}button{padding:10px 14px}.tile{gap:4px}.week b{width:30px;line-height:30px}}
@@ -8,6 +8,7 @@ iframe{display:block;border:0;width:100%;height:clamp(280px,43vh,440px);border-r
 #model + small{display:block;margin:8px 0 15px}
 .play section:first-child{padding:10px}
 @media(max-width:730px){.play iframe{height:clamp(235px,32vh,360px)}.play h2{margin:0}.clock{font-size:48px}.controls{margin:8px 0}}
+.play iframe.demo{height:clamp(280px,43vh,465px)}@media(max-width:730px){.play iframe.demo{height:clamp(255px,33vh,335px)}.play section:first-child:has(.demo){padding:4px}.play .demo{margin:0}.play small{font-size:12px}}
 </style>
 <main id="app"></main>
 <script>
@@ -44,16 +45,18 @@ const preg=[
 ['의자에서 매트까지','앉은 자세부터 허리와 골반 풀기','bpcd','의자 · 매트'],
 ['전신 자세 전환','옆구리와 골반, 허리 가동성','bwespcd','의자 · 벽 · 매트']]
 const wrist=[
-[1,'손목 대각선 움직임','DTM · 다트 던지기 경로의 능동 운동','선생님이 보여 준 대각선 범위만 사용하세요. 손목을 한 바퀴 돌리지 마세요.'],
-[2,'아래팔 회내근 조절','PQ · 방형회내근 등척성 수축','손목을 중립에 둡니다. 치료사가 지정한 접촉점과 힘으로만 회전을 막으세요. 그림 1a를 확인하세요.'],
-[2,'손목 폄근 조절','ECU · 척측수근신근 등척성 수축','손등의 저항 위치를 그림 1b와 대조하세요. 손목이 실제로 꺾이지 않도록 합니다.'],
-[2,'대각선 움직임과 저항','DTM · 치료사가 정한 공 사용','그림 2의 경로와 배운 무게를 확인하세요. 임의로 중량을 늘리지 마세요.'],
-[3,'아래팔 근육 조절','PQ · ECU 동적 훈련','등척성에서 움직이는 저항 운동으로 전환하는 시점은 치료사가 결정합니다.'],
-[3,'반응 조절 훈련','탄성 막대 · 동적 안정화','그림 3의 도구와 자세를 확인하세요. 배운 범위에서만 반응을 조절합니다.'],
-[3,'벽에서 공 지지','벽과 운동용 공을 이용한 부하 적응','직접 교육받은 지지 위치와 부하를 지키세요. 불안정하면 즉시 멈추세요.'],
-[3,'여러 관절의 협응','PNF · 대각선 방향 조절','치료사가 가르친 어깨부터 손목까지의 경로와 무게만 사용하세요.'],
-[4,'벽 밀기','벽 푸시업 · 체중 부하','허용된 기울기에서만 진행하세요. 바닥 푸시업으로 자동 전환하지 않습니다.'],
-[4,'밴드로 움직임 조절','PNF · 저항을 이용한 협응','그림 4와 치료사가 정한 밴드 강도, 방향을 대조하세요.']]
+[1,'손목 대각선 움직임','다트 던지기 경로 · 맨손','팔꿈치를 받치고 아래팔은 고정해요. 엄지 쪽으로 살짝 편 손목을 새끼손가락 쪽으로 부드럽게 굽혔다 돌아옵니다. 원을 그리지 마세요.'],
+[2,'아래팔 회내근 조절','PQ · 회전 없이 힘주기','왼손 엄지가 위를 보게 해요. 오른손 손가락으로 손목 바로 위 엄지 쪽 아래팔을 받칩니다. 손바닥을 아래로 돌리려는 힘을 오른손으로 막아 실제 회전은 없게 해요.'],
+[2,'손목 폄근 조절','ECU · 움직이지 않고 버티기','왼손을 중립에 두고 오른손 손가락을 왼손등 약지와 새끼손가락 아래에 댑니다. 손등을 새끼손가락 쪽으로 펴려는 힘을 막아 손목은 움직이지 않게 해요.'],
+[2,'공을 든 대각선 운동','다트 던지기 경로 · 공','팔꿈치를 받치고 배운 무게의 공을 잡아요. 엄지 쪽으로 살짝 편 상태에서 새끼손가락 쪽으로 굽히며 공을 이동하고 천천히 돌아와요.'],
+[3,'손목 폄근 움직이기','ECU · 움직이며 조절하기','아래팔을 지지하고 엄지가 위로 향하게 해요. 손목을 손등과 새끼손가락 쪽으로 살짝 펴고 중립으로 돌아옵니다. 동적 운동 전환을 허용받은 경우만 하세요.'],
+[3,'탄성 막대 흔들림 조절','반응 조절 · 탄성 막대','아래팔을 받치고 탄성 막대 아래쪽을 잡아 세워요. 배운 방식으로 막대 끝이 움직일 때 손목이 따라 꺾이지 않게 조절하고 흔들림을 멈춰요.'],
+[3,'벽에서 공 지지','운동용 공 · 하중 적응','벽과 왼손 사이에 공을 놓고 손으로 안정시켜요. 공이 구르지 않게 지지하며 허용된 만큼만 무게를 실었다가 돌아와요.'],
+[3,'대각선으로 팔 뻗기','PNF · 가벼운 중량','앉아서 왼손을 오른쪽 골반 앞에 둡니다. 정해진 무게로 팔을 왼쪽 위로 펼치고 같은 경로로 내려와요. 손목을 억지로 비틀지 마세요.'],
+[4,'벽 밀기','벽 푸시업 · 체중 부하','양손을 어깨너비로 벽에 대고 몸을 곧게 유지해요. 팔꿈치를 굽혀 몸을 벽 가까이 이동한 뒤 밀어 돌아옵니다. 바닥 동작으로 넘어가지 마세요.'],
+[4,'밴드 대각선 당기기','PNF · 밴드 저항','의자에 앉아 오른발 쪽에 배운 방법대로 밴드를 고정해요. 왼손으로 오른쪽 골반 앞에서 왼쪽 위까지 당긴 뒤 밴드가 튀지 않게 천천히 내려요.']]
+const evidence=['표 1 · 그림 2 경로를 맨손에 적용','그림 1a · 회내 저항','그림 1b · 손등 저항','그림 2 · 시작과 끝 자세','표 1 · ECU 동적 운동 예시','그림 3 · 막대 자세','표 1 · 공 지지 예시','표 1과 그림 4 · 중량 도구 적용 예시','표 1 · 벽 푸시업 예시','그림 4 · 밴드 시작과 끝 자세']
+const hint=()=>[1,2].includes(id)?'주황색은 왼손의 힘, 파란색은 오른손의 저항입니다. 손목은 고정하세요.':'끌어서 회전 · 시범 속도와 각도는 운동 목표가 아닙니다.'
 const videos=[
 [['02:02','전완 안쪽과 바깥쪽 마사지','약 30초라는 요약. 연구의 필수 시작 단계로 확인되지 않음.'],['02:39','손목 여섯 방향 움직임','회전과 아래 방향에 주의한다는 설명. 연구의 초기 대각선 운동과 범위가 다름.'],['03:02','버티기와 중량 운동','움직임 없이 버티는 등척성과 근육이 늘어나며 버티는 원심성은 서로 다른 운동. 영상의 실제 방식 미확인.'],['04:27','주먹 지지 · 벽 밀기 · 푸시업','5~10초씩 10~20회라는 요약. 연구에서는 벽과 바닥 푸시업을 마지막 단계에 배치하며 바닥에서는 손잡이를 사용.'],['05:17','수건 쥐기 · 손가락 · 공','5초 쥐기와 공 던지기가 같은 단계에 적합한지 확인되지 않음.']],
 [['01:04','수건 비틀어 짜기','20회 후 자가 재검사라는 요약. 비틀림 저항과 자가 검사를 단계 판단에 사용하지 않음.'],['02:22','수건 감아 손목 굽히기','20회라는 요약. 강한 당김에 대한 허용 근거 미확인.'],['03:14','수건 감아 손목 펴기','20회라는 요약. 찌릿함이 생기면 중단하고 의료진에게 확인.'],['04:12','수건 위 손바닥 지지','손의 아치를 유지한 네발기기 하중 이동. 연구의 벽 공 지지와 다른 부하.'],['06:26','좌우 체중 이동','지지 상태에서 옆으로 이동. 초기 운동으로 채택할 근거 없음.']]]
@@ -96,7 +99,7 @@ const warnP='질 출혈, 액체 유출, 규칙적이고 아픈 수축, 어지럼
 const warnT='단계를 스스로 판단하지 마세요. 통증 증가, 저림, 딸깍거림과 불안정감이 생기면 중단하고 의료진에게 확인하세요. 고정 중이거나 수술 후라면 이 프로그램을 사용하지 마세요.'
 function detail(i){
 id=i;let a=tf?wrist[i]:preg[i]
-shell('<div class="thin">'+btn('‹ 루틴 목록','home()')+'<section><b class="tag">'+(tf?'왼손 · '+a[0]+'단계 · WSRP':a[3]+' · '+duration(i))+'</b><h1>'+title()+'</h1><p>'+(tf?a[2]:a[1])+'</p>'+gallery(a)+(tf?'<p>'+a[3]+'</p><p>'+study+'</p>'+sources([4])+'<h3>치료사가 정해 준 이번 운동량</h3><p>초 단위는 한 번의 유지 시간 또는 활동 시간입니다. 횟수 운동은 직접 마치고 다음 세트로 넘어갑니다.</p><label><input id="amount" type="number" required min="1" max="180" inputmode="numeric"><select id="unit">'+([1,2,5].includes(i)?'<option>초</option>':'<option>회</option>')+'</select></label><label><input id="sets" type="number" required min="1" max="5"> 세트 · 이번에 허용된 횟수 이내</label>':'<p>준비 10초씩 포함 · 호흡과 횟수는 내 속도로 진행합니다. 앱에서 묶은 구성으로 코스 전체의 임상 효과는 검증되지 않았습니다.</p>'+[...a[2]].map((k,j)=>'<details><summary>'+(j+1)+'　'+moves[k][0]+' · '+(moves[k][2]?moves[k][2]+'초':k==='b'?'5호흡':k==='n'?'10회':'직접 완료')+'</summary>'+moves[k][1]+'</details>').join('')+sources([i===7?1:0])+'<label>전체 세트 <select id="sets"><option>1</option><option>2</option><option>3</option></select></label><small>반복은 의료진에게 허용받은 경우에만 선택하세요. 각 세트 후 직접 재개합니다.</small>')+'<div class="notice">'+(tf?warnT:warnP)+'</div><label><input type="checkbox" id="check">'+(tf?'치료사에게 이 단계와 동작을 직접 교육받고 입력한 운동량을 허용받았습니다.':'운동 제한이나 경고 증상이 없고 선택한 동작과 세트가 허용된 범위입니다.')+'</label>'+btn('준비하고 시작　▶','begin()','go')+'</section></div>')}
+shell('<div class="thin">'+btn('‹ 루틴 목록','home()')+'<section><b class="tag">'+(tf?'왼손 · '+a[0]+'단계 · WSRP':a[3]+' · '+duration(i))+'</b><h1>'+title()+'</h1><p>'+(tf?a[2]:a[1])+'</p>'+gallery(a)+(tf?'<p>'+a[3]+'</p><p class=notice>치료사와 배운 범위에서만 따라 하세요. 3D는 연구 내용을 바탕으로 만든 예시입니다. 실제 환자의 움직임을 측정한 자료가 아니며 전문가의 동작 검수를 받지 않았습니다.</p><details><summary>동작 근거 · '+evidence[id]+'</summary>'+study+sources([4])+'</details>'+'<h3>치료사가 정해 준 이번 운동량</h3><p>초 단위는 한 번의 유지 시간 또는 활동 시간입니다. 횟수 운동은 직접 마치고 다음 세트로 넘어갑니다.</p><label><input id="amount" type="number" required min="1" max="180" inputmode="numeric"><select id="unit">'+([1,2,5].includes(i)?'<option>초</option>':'<option>회</option>')+'</select></label><label><input id="sets" type="number" required min="1" max="5"> 세트 · 이번에 허용된 횟수 이내</label>':'<p>준비 10초씩 포함 · 호흡과 횟수는 내 속도로 진행합니다. 앱에서 묶은 구성으로 코스 전체의 임상 효과는 검증되지 않았습니다.</p>'+[...a[2]].map((k,j)=>'<details><summary>'+(j+1)+'　'+moves[k][0]+' · '+(moves[k][2]?moves[k][2]+'초':k==='b'?'5호흡':k==='n'?'10회':'직접 완료')+'</summary>'+moves[k][1]+'</details>').join('')+sources([i===7?1:0])+'<label>전체 세트 <select id="sets"><option>1</option><option>2</option><option>3</option></select></label><small>반복은 의료진에게 허용받은 경우에만 선택하세요. 각 세트 후 직접 재개합니다.</small>')+'<div class="notice">'+(tf?warnT:warnP)+'</div><label><input type="checkbox" id="check">'+(tf?'치료사에게 이 단계와 동작을 직접 교육받고 입력한 운동량을 허용받았습니다.':'운동 제한이나 경고 증상이 없고 선택한 동작과 세트가 허용된 범위입니다.')+'</label>'+btn('준비하고 시작　▶','begin()','go')+'</section></div>')}
 let audio
 function tone(){
  if(!audio)return
@@ -123,7 +126,7 @@ async function wake(){try{lock=await navigator.wakeLock.request('screen');if(!ru
 function phase(prep){
 let r=run;r.prep=prep;r.ms=0;r.last=performance.now()
 let [n,d,s,k]=r.steps[r.i];r.limit=prep?10:s
-app.innerHTML='<header>'+btn('중단','stopRun()','danger')+'<b>'+r.set+' / '+r.sets+' 세트 · '+(r.i+1)+' / '+r.steps.length+' 동작</b>'+(tf?'왼손':btn('거울 '+(mirror?'켬':'끔'),'reflect(this)'))+'</header><progress max="'+r.sets*r.steps.length+'" value="'+((r.set-1)*r.steps.length+r.i)+'"></progress><div class="play"><section><div id="pose">'+figure(k)+'</div><small>'+(tf?'왼손 위치 참고 · 동작은 배운 대로':'방향은 내 몸 기준 · 자세 참고용')+'</small></section><section><b class="tag">'+(prep?'준비 · 아직 동작하지 마세요':s?'자세 유지':'내 속도로 · 경과 시간')+'</b><h2>'+n+'</h2><div class="clock" id="clock"></div><div>'+(prep?'시작 신호 후 진행하세요. ':'')+d+'</div></section></div><div class="wrap controls"><button class="go" id="pause" onclick="toggle()">Ⅱ　일시정지</button>'+(s&&!prep?'':btn(prep?'지금 시작':s?'자세 풀고 중단':'동작 완료 ✓',prep?'if(!run.paused)phase(false)':s?'stopRun()':'advance()'))+'</div><center id="next">'+(r.steps[r.i+1]?'다음 · '+r.steps[r.i+1][0]:'마지막 동작')+'</center>'
+app.innerHTML='<header>'+btn('중단','stopRun()','danger')+'<b>'+r.set+' / '+r.sets+' 세트 · '+(r.i+1)+' / '+r.steps.length+' 동작</b>'+(tf?'왼손':btn('거울 '+(mirror?'켬':'끔'),'reflect(this)'))+'</header><progress max="'+r.sets*r.steps.length+'" value="'+((r.set-1)*r.steps.length+r.i)+'"></progress><div class="play"><section><div id="pose">'+figure(k)+'</div><small>'+(tf?hint():'방향은 내 몸 기준 · 자세 참고용')+'</small></section><section><b class="tag">'+(prep?'준비 · 아직 동작하지 마세요':s?(tf&&id===5?'흔들림 조절':'자세 유지'):'내 속도로 · 경과 시간')+'</b><h2>'+n+'</h2><div class="clock" id="clock"></div><div>'+(prep?'시작 신호 후 진행하세요. ':'')+d+'</div></section></div><div class="wrap controls"><button class="go" id="pause" onclick="toggle()">Ⅱ　일시정지</button>'+(s&&!prep?'':btn(prep?'지금 시작':s?'자세 풀고 중단':'동작 완료 ✓',prep?'if(!run.paused)phase(false)':s?'stopRun()':'advance()'))+'</div><center id="next">'+(r.steps[r.i+1]?'다음 · '+r.steps[r.i+1][0]:'마지막 동작')+'</center>'
 tick();window.scrollTo(0,0)}
 function tick(){
 let r=run;if(!r)return
@@ -135,13 +138,21 @@ setInterval(tick,100)
 function advance(){let r=run;if(r.paused)return
 if(++r.i===r.steps.length){if(r.set===r.sets)return finish(true)
 r.set++;r.i=0;r.paused=true;phase(true);$('pause').textContent='휴식 후 다음 세트 ▶';lock?.release()}else phase(true)}
-function toggle(){let r=run;r.paused=!r.paused;r.last=performance.now();$('pause').textContent=r.paused?'▶ 계속하기':'Ⅱ　일시정지';if(r.paused)lock?.release();else wake()}
+function toggle(){let r=run;r.paused=!r.paused;syncDemo();r.last=performance.now();$('pause').textContent=r.paused?'▶ 계속하기':'Ⅱ　일시정지';if(r.paused)lock?.release();else wake()}
 function reflect(b){mirror=!mirror;save('mirror',mirror);$('pose').querySelector('iframe').contentWindow.postMessage({mirror},location.origin);b.textContent='거울 '+(mirror?'켬':'끔')}
 function stopRun(){if(!run.paused)toggle();if(confirm('운동을 중단하고 지금까지의 기록을 저장할까요?'))finish(false)}
 function finish(ok){let r=run;logs.unshift({tf,title:title(),start:r.start,end:Date.now(),ok,seconds:Math.round(r.elapsed/1000),sets:r.set-(ok?0:1)});save('log',logs);run=null;lock?.release();historyView()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&run&&!run.paused)toggle()})
 window.addEventListener('beforeunload',e=>{if(run){e.preventDefault();e.returnValue=''}})
+function syncDemo(){
+ const frame=document.querySelector('#pose iframe')
+ if(tf&&run&&frame)frame.contentWindow.postMessage({paused:run.paused},location.origin)
+}
+addEventListener('message',e=>{
+ if(e.origin===location.origin&&e.data?.tfReady&&e.source===document.querySelector('#pose iframe')?.contentWindow)syncDemo()
+})
 function figure(k){
+ if(k==='t')return '<iframe class="demo" title="왼손 3D 시범 · '+title()+'" src="./viewer/tfcc.html?id='+id+(run&&!run.prep?'&amp;hold=1':'')+'"></iframe>'
  return '<iframe title="3D 관절 모형" src="./viewer/?'+k+(k!=='t'&&mirror?'#mirror':'')+'"></iframe>'
 }
 function preview(k){
@@ -149,7 +160,7 @@ function preview(k){
 }
 function gallery(a){
  let keys=tf?['t']:[...a[2]]
- return '<div id="model">'+figure(keys[0])+'</div><small>'+(tf?'왼쪽 손목의 위치만 표시합니다. 동작과 저항 방향은 치료사 지침을 따르세요.':'방향은 내 몸 기준입니다. 자세는 참고용이며 통증 없이 편안한 범위만 움직이세요.')+'</small><div class="wrap">'+(keys.length>1?keys.map(k=>btn(moves[k][0],"preview('"+k+"')")).join(''):'')+'</div>'
+ return '<div id="model">'+figure(keys[0])+'</div><small>'+(tf?hint():'방향은 내 몸 기준입니다. 자세는 참고용이며 통증 없이 편안한 범위만 움직이세요.')+'</small><div class="wrap">'+(keys.length>1?keys.map(k=>btn(moves[k][0],"preview('"+k+"')")).join(''):'')+'</div>'
 }
 home()
 </script></html>

@@ -1,0 +1,26 @@
+<!doctype html><html lang="ko"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>왼손 · TFCC 동작 시범</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 40%,white,#d6e9f4);font:14px system-ui;color:#15334a;overflow:hidden}
+canvas{touch-action:none;cursor:grab}canvas:active{cursor:grabbing}main,canvas,img{display:block;width:100%;height:calc(100vh - 82px)}img{object-fit:contain}
+aside{position:absolute;top:7px;left:8px;font-size:12px;background:#ffffffdf;padding:4px 9px;border-radius:30px;font-weight:650}
+#cue{text-align:center;font-size:clamp(12px,3.8vw,15px);font-weight:650;line-height:31px;height:31px}
+footer{display:flex;align-items:center;justify-content:center;gap:5px;padding:3px}button{min-width:44px;height:41px;background:#fff;border:0;font:inherit;font-weight:600;color:inherit;border-radius:25px;cursor:pointer;padding:0 12px}
+#play{background:#11495a;color:white}button:disabled{opacity:.5}
+</style>
+<main><img id="image" alt="왼손 운동 시범 준비 중"></main>
+<aside>왼손 · <span id="part">시범</span></aside><div id="cue">준비 중</div>
+<footer><button id="play">정지</button><button id="speed">1×</button><button id="reset">시점 복원</button><button id="zoom">확대</button></footer>
+<script>
+const config=new URLSearchParams(location.search)
+const ex=Number(config.get('id'))
+const el=id=>document.getElementById(id)
+el('image').src='demo/'+ex+'.webp'
+function fallback(){
+ el('image').src='demo/'+ex+'.webp'
+ el('image').alt='왼손 동작 순서'
+ document.querySelector('main').replaceChildren(el('image'))
+ el('cue').textContent='동작 순서 · 왼쪽부터'
+ document.querySelector('footer').textContent='3D 미지원 · 아래 동작 설명을 확인하세요'
+}
+import('./wrist.js').catch(e=>{console.error(e);fallback()})
+</script>
